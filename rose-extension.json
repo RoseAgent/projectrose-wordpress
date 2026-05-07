@@ -1,0 +1,79 @@
+{
+  "id": "rose-wordpress",
+  "name": "WordPress",
+  "version": "1.0.0",
+  "description": "Manage one or more self-hosted WordPress sites via Application Passwords. Posts, pages, custom post types, media, comments, users, taxonomies, plugins, themes, and site settings — for both the user and the AI agent.",
+  "author": "ProjectRose",
+  "latin": "Rosa publicandi",
+  "navItem": { "label": "WordPress", "iconName": "wordpress" },
+  "provides": {
+    "pageView": true,
+    "globalSettings": true,
+    "agentTools": true,
+    "main": true,
+    "systemPrompt": "prompts/default.md",
+    "tools": [
+      { "name": "wp_list_sites", "displayName": "List WP Sites", "description": "List configured WordPress sites" },
+      { "name": "wp_list_post_types", "displayName": "List Post Types", "description": "List built-in and custom post types on a site" },
+
+      { "name": "wp_list_posts", "displayName": "List Posts", "description": "List posts of any post type with status/search/pagination filters" },
+      { "name": "wp_get_post", "displayName": "Get Post", "description": "Get a single post by ID with full content" },
+      { "name": "wp_create_draft", "displayName": "Create Draft", "description": "Create a post/page/CPT as a draft. Body accepts Markdown or raw HTML." },
+      { "name": "wp_publish_draft", "displayName": "Publish Draft", "description": "Publish an existing draft (sets status to publish)", "defaultDisabled": true },
+      { "name": "wp_update_post", "displayName": "Update Post", "description": "Update content fields of an existing post (does not change status)", "defaultDisabled": true },
+      { "name": "wp_unpublish_post", "displayName": "Unpublish Post", "description": "Set a post's status back to draft", "defaultDisabled": true },
+      { "name": "wp_trash_post", "displayName": "Trash Post", "description": "Move a post to trash (recoverable)", "defaultDisabled": true },
+      { "name": "wp_restore_post", "displayName": "Restore Post", "description": "Restore a trashed post to draft", "defaultDisabled": true },
+      { "name": "wp_force_delete_post", "displayName": "Force-Delete Post", "description": "Permanently delete a post. Requires acknowledged='true'.", "defaultDisabled": true },
+
+      { "name": "wp_list_pages", "displayName": "List Pages", "description": "Convenience wrapper for wp_list_posts with postType=page" },
+      { "name": "wp_get_page", "displayName": "Get Page", "description": "Get a page by ID" },
+
+      { "name": "wp_list_categories", "displayName": "List Categories", "description": "List post categories" },
+      { "name": "wp_create_category", "displayName": "Create Category", "description": "Create a category", "defaultDisabled": true },
+      { "name": "wp_update_category", "displayName": "Update Category", "description": "Update a category", "defaultDisabled": true },
+      { "name": "wp_delete_category", "displayName": "Delete Category", "description": "Delete a category", "defaultDisabled": true },
+      { "name": "wp_list_tags", "displayName": "List Tags", "description": "List tags" },
+      { "name": "wp_create_tag", "displayName": "Create Tag", "description": "Create a tag", "defaultDisabled": true },
+      { "name": "wp_update_tag", "displayName": "Update Tag", "description": "Update a tag", "defaultDisabled": true },
+      { "name": "wp_delete_tag", "displayName": "Delete Tag", "description": "Delete a tag", "defaultDisabled": true },
+
+      { "name": "wp_list_media", "displayName": "List Media", "description": "List media library items" },
+      { "name": "wp_get_media", "displayName": "Get Media", "description": "Get media metadata by ID" },
+      { "name": "wp_upload_media", "displayName": "Upload Media", "description": "Upload a local file to the media library", "defaultDisabled": true },
+      { "name": "wp_update_media", "displayName": "Update Media", "description": "Update media metadata (title, alt text, caption)", "defaultDisabled": true },
+      { "name": "wp_delete_media", "displayName": "Delete Media", "description": "Delete a media item. Requires acknowledged='true' when force='true'.", "defaultDisabled": true },
+
+      { "name": "wp_list_comments", "displayName": "List Comments", "description": "List comments with status filter" },
+      { "name": "wp_get_comment", "displayName": "Get Comment", "description": "Get a comment by ID" },
+      { "name": "wp_approve_comment", "displayName": "Approve Comment", "description": "Approve a pending comment", "defaultDisabled": true },
+      { "name": "wp_unapprove_comment", "displayName": "Unapprove Comment", "description": "Move a comment to pending/hold", "defaultDisabled": true },
+      { "name": "wp_spam_comment", "displayName": "Mark Comment as Spam", "description": "Mark a comment as spam", "defaultDisabled": true },
+      { "name": "wp_trash_comment", "displayName": "Trash Comment", "description": "Move a comment to trash", "defaultDisabled": true },
+      { "name": "wp_reply_comment", "displayName": "Reply to Comment", "description": "Post a reply to a comment", "defaultDisabled": true },
+      { "name": "wp_delete_comment", "displayName": "Delete Comment", "description": "Force-delete a comment. Requires acknowledged='true'.", "defaultDisabled": true },
+
+      { "name": "wp_list_users", "displayName": "List Users", "description": "List WordPress users" },
+      { "name": "wp_get_user", "displayName": "Get User", "description": "Get a user by ID" },
+      { "name": "wp_create_user", "displayName": "Create User", "description": "Create a new WordPress user", "defaultDisabled": true },
+      { "name": "wp_update_user", "displayName": "Update User", "description": "Update a user (role, name, email, password)", "defaultDisabled": true },
+      { "name": "wp_delete_user", "displayName": "Delete User", "description": "Delete a user with reassignment. Requires acknowledged='true'.", "defaultDisabled": true },
+
+      { "name": "wp_list_plugins", "displayName": "List Plugins", "description": "List installed plugins with status" },
+      { "name": "wp_activate_plugin", "displayName": "Activate Plugin", "description": "Activate an installed plugin", "defaultDisabled": true },
+      { "name": "wp_deactivate_plugin", "displayName": "Deactivate Plugin", "description": "Deactivate an installed plugin", "defaultDisabled": true },
+      { "name": "wp_install_plugin", "displayName": "Install Plugin", "description": "Install a plugin from the wp.org directory by slug", "defaultDisabled": true },
+      { "name": "wp_update_plugin", "displayName": "Update Plugin", "description": "Update an installed plugin (REST endpoint not always available)", "defaultDisabled": true },
+      { "name": "wp_delete_plugin", "displayName": "Delete Plugin", "description": "Delete plugin files. Requires acknowledged='true'.", "defaultDisabled": true },
+
+      { "name": "wp_list_themes", "displayName": "List Themes", "description": "List installed themes" },
+      { "name": "wp_activate_theme", "displayName": "Activate Theme", "description": "Activate a theme", "defaultDisabled": true },
+      { "name": "wp_install_theme", "displayName": "Install Theme", "description": "Install a theme from wp.org (REST endpoint not always available)", "defaultDisabled": true },
+      { "name": "wp_update_theme", "displayName": "Update Theme", "description": "Update a theme (REST endpoint not always available)", "defaultDisabled": true },
+      { "name": "wp_delete_theme", "displayName": "Delete Theme", "description": "Delete theme files. Requires acknowledged='true'.", "defaultDisabled": true },
+
+      { "name": "wp_get_site_settings", "displayName": "Get Site Settings", "description": "Get site title, tagline, timezone, and other site-level settings" },
+      { "name": "wp_update_site_settings", "displayName": "Update Site Settings", "description": "Update site-level settings", "defaultDisabled": true }
+    ]
+  }
+}
