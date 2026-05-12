@@ -1,4 +1,4 @@
-import type { ExtensionToolEntry } from '../types'
+import type { ExtensionToolEntry } from '../../../../../ProjectRose/src/shared/extension-contract'
 import { SITE_PARAM, s, sRequired, ackGuard, runTool } from './shared'
 
 interface WpPlugin {

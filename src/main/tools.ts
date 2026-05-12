@@ -1,4 +1,4 @@
-import type { ExtensionToolEntry } from './types'
+import type { ExtensionToolEntry } from '../../../../ProjectRose/src/shared/extension-contract'
 import { SITE_PARAM, listConfiguredSites, runTool, s } from './tools/shared'
 import type { WpDiscoveredPostType } from '../shared/types'
 import { POST_TOOLS } from './tools/posts'

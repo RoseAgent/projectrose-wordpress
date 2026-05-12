@@ -1,4 +1,4 @@
-import type { ExtensionToolEntry } from '../types'
+import type { ExtensionToolEntry } from '../../../../../ProjectRose/src/shared/extension-contract'
 import { mdToHtml } from '../markdownConvert'
 import {
   SITE_PARAM, POSTTYPE_PARAM,

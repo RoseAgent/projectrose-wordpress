@@ -1,4 +1,4 @@
-import type { ExtensionToolEntry } from '../types'
+import type { ExtensionToolEntry } from '../../../../../ProjectRose/src/shared/extension-contract'
 import { SITE_PARAM, s, n, sRequired, nRequired, runTool } from './shared'
 
 interface WpTerm { id: number; name: string; slug: string; parent?: number; count?: number; description?: string }
